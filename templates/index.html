@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发送邮件 — Mailer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="navbar">
+    <span><strong>📧 Mailer</strong></span>
+    <span>
+      {{ session.username }}
+      {% if session.role == 'admin' %}<a href="{{ url_for('admin') }}">管理后台</a>{% endif %}
+      <a href="{{ url_for('logout') }}">退出</a>
+    </span>
+  </div>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+    {% for cat, msg in msgs %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+  <form method="post" action="/send" class="card">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <h2>发送邮件</h2>
+    <label>收件人 <input name="to" placeholder="user@example.com, 多个用逗号分隔" required></label>
+    <label>主题 <input name="subject" required></label>
+    <label>内容 <textarea name="body" rows="10" required></textarea></label>
+    <button type="submit" class="btn btn-primary">发送</button>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理后台 — Mailer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="navbar">
+    <span><strong>📧 Mailer 管理</strong></span>
+    <span>
+      {{ session.username }}
+      <a href="{{ url_for('index') }}">返回首页</a>
+      <a href="{{ url_for('logout') }}">退出</a>
+    </span>
+  </div>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+    {% for cat, msg in msgs %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card"><strong>{{ stats.total_users }}</strong> 用户</div>
+    <div class="stat-card"><strong>{{ stats.total_emails }}</strong> 邮件</div>
+    <div class="stat-card"><strong>{{ stats.failed_emails }}</strong> 失败</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('settings')">⚙️ 设置</button>
+    <button class="tab-btn" onclick="showTab('users')">👥 用户管理</button>
+    <button class="tab-btn" onclick="showTab('logs')">📋 发送记录</button>
+    <button class="tab-btn" onclick="showTab('password')">🔒 改密码</button>
+  </div>
+
+  <!-- Settings Tab -->
+  <div id="tab-settings" class="tab-content">
+    <form method="post" action="/admin/settings" class="card">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <h2>SMTP 配置</h2>
+      <label>SMTP 服务器 <input name="smtp_host" value="{{ settings.smtp_host }}" placeholder="smtp.example.com"></label>
+      <label>端口 <input name="smtp_port" type="number" value="{{ settings.smtp_port }}"></label>
+      <label>用户名 <input name="smtp_username" value="{{ settings.smtp_username }}" autocomplete="off"></label>
+      <label>密码 <input name="smtp_password" type="password" value="{{ settings.smtp_password }}" autocomplete="off" placeholder="留空不修改"></label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="smtp_use_tls" value="true" {% if settings.smtp_use_tls == 'true' %}checked{% endif %}>
+        使用 STARTTLS
+      </label>
+      <label>默认发件人 <input name="default_sender" value="{{ settings.default_sender }}" placeholder="noreply@example.com"></label>
+
+      <h2>注册设置</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" name="registration_enabled" value="true" {% if settings.registration_enabled == 'true' %}checked{% endif %}>
+        开放注册
+      </label>
+
+      <button type="submit" class="btn btn-primary">保存设置</button>
+    </form>
+  </div>
+
+  <!-- Users Tab -->
+  <div id="tab-users" class="tab-content" style="display:none">
+    <div class="card">
+      <h2>用户列表</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>用户名</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td>{% if u.is_active %}✅ 正常{% else %}🚫 禁用{% endif %}</td>
+            <td>{{ u.created_at }}</td>
+            <td class="actions">
+              {% if u.id != session.user_id %}
+              <form method="post" action="/admin/user/{{ u.id }}/toggle" style="display:inline">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                <button class="btn btn-sm">{% if u.is_active %}禁用{% else %}启用{% endif %}</button>
+              </form>
+              {% if u.role != 'admin' %}
+              <form method="post" action="/admin/user/{{ u.id }}/delete" style="display:inline" onsubmit="return confirm('确定删除用户 {{ u.username }}？')">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                <button class="btn btn-sm btn-danger">删除</button>
+              </form>
+              {% endif %}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Logs Tab -->
+  <div id="tab-logs" class="tab-content" style="display:none">
+    <div class="card">
+      <h2>最近发送记录</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>用户</th><th>发件人</th><th>收件人</th><th>主题</th><th>时间</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+        {% for l in logs %}
+          <tr>
+            <td>{{ l.id }}</td>
+            <td>{{ l.username }}</td>
+            <td>{{ l.sender }}</td>
+            <td>{{ l.recipients }}</td>
+            <td>{{ l.subject }}</td>
+            <td>{{ l.sent_at }}</td>
+            <td>{% if l.status == 'sent' %}✅{% else %}❌ {{ l.status }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Password Tab -->
+  <div id="tab-password" class="tab-content" style="display:none">
+    <form method="post" action="/admin/change-password" class="card">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <h2>修改密码</h2>
+      <label>原密码 <input name="old_password" type="password" required></label>
+      <label>新密码 <input name="new_password" type="password" required minlength="6"></label>
+      <button type="submit" class="btn btn-primary">修改密码</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).style.display = 'block';
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

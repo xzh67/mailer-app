@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册 — Mailer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>📧 Mailer</h1>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+    {% for cat, msg in msgs %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+  <form method="post" class="card">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <h2>注册</h2>
+    <label>用户名 <input name="username" required autocomplete="username" placeholder="2-20个字符，字母/数字/下划线/中文"></label>
+    <label>密码 <input name="password" type="password" required autocomplete="new-password" placeholder="至少6位"></label>
+    <button type="submit" class="btn btn-primary">注册</button>
+    <p class="tip">已有账号？<a href="{{ url_for('login') }}">登录</a></p>
+  </form>
+</div>
+</body>
+</html>

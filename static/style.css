@@ -1,0 +1,207 @@
+/* ── Mailer Styles ───────────────────────────────────────────── */
+:root {
+  --bg: #f0f2f5;
+  --card-bg: #fff;
+  --primary: #2d5a27;
+  --primary-hover: #1e3d1a;
+  --danger: #c0392b;
+  --danger-hover: #a93226;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+h1 { font-size: 22px; margin-bottom: 16px; text-align: center; }
+h2 { font-size: 17px; margin-bottom: 12px; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Navbar ─────────────────────────────── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.navbar span { display: flex; gap: 12px; align-items: center; }
+
+/* ── Card ───────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+/* ── Form ───────────────────────────────── */
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 500;
+  font-size: 14px;
+}
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45,90,39,0.12);
+}
+textarea { resize: vertical; min-height: 120px; }
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.checkbox-label input[type="checkbox"] {
+  width: 18px; height: 18px;
+  margin: 0;
+}
+
+/* ── Buttons ────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+.btn:hover { background: #f5f5f5; }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: #fdecea; }
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+
+/* ── Alerts ─────────────────────────────── */
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+.alert-danger  { background: #fdecea; color: #c0392b; border: 1px solid #f5c6cb; }
+.alert-warning { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
+.alert-info    { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
+
+/* ── Tip ────────────────────────────────── */
+.tip {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* ── Stats ──────────────────────────────── */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+.stat-card strong {
+  display: block;
+  font-size: 24px;
+  color: var(--primary);
+}
+
+/* ── Tabs ───────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.tab-btn:hover:not(.active) { background: #f0f0f0; }
+
+/* ── Tables ─────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+th { font-weight: 600; background: #fafafa; }
+.actions { display: flex; gap: 6px; }
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 500px) {
+  .container { padding: 12px 10px 40px; }
+  .card { padding: 16px; }
+  table { font-size: 12px; }
+  th, td { padding: 6px 4px; }
+  .tabs { gap: 2px; }
+  .tab-btn { padding: 6px 10px; font-size: 13px; }
+}
